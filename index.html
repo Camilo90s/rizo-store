@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Rizo store</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+
+    <body class="min-h-dvh bg-zinc-100 font-sans text-zinc-900 antialiased">
+        <!-- ===== Navegación ===== -->
+        <header
+            class="sticky top-0 z-10 border-b border-zinc-200 bg-white/85 backdrop-blur-md"
+        >
+            <nav
+                aria-label="Principal"
+                class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+            >
+                <a
+                    href="/"
+                    aria-label="Rizo, ir al inicio"
+                    class="flex items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-900"
+                >
+                    <svg class="size-8" viewBox="0 0 32 32" aria-hidden="true">
+                        <rect
+                            width="32"
+                            height="32"
+                            rx="8"
+                            class="fill-zinc-900"
+                        />
+                        <path
+                            d="M8 21c2.5-6.5 5-10 7.5-10S18.5 14 16.5 17s-1 5 2 4.5 3.5-4.5 5.5-9"
+                            fill="none"
+                            stroke="white"
+                            stroke-width="2.25"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+                    <span class="text-xl font-extrabold tracking-tight"
+                        >Rizo</span
+                    >
+                </a>
+
+                <button
+                    id="openCart"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="cart"
+                    aria-label="Carrito de compras"
+                    class="relative grid size-10 place-items-center rounded-full text-zinc-900 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                >
+                    <svg
+                        class="size-6"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="9" cy="20" r="1.25" />
+                        <circle cx="18" cy="20" r="1.25" />
+                        <path
+                            d="M2.5 3.5h2.6l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.1l1.7-7.3H6.1"
+                        />
+                    </svg>
+                    <!-- <span
+                        aria-hidden="true"
+                        class="absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-blue-700 px-1 text-[11px] font-bold text-white tabular-nums ring-2 ring-white"
+                    >
+                        2
+                    </span> -->
+                </button>
+            </nav>
+        </header>
+
+        <main class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+            <!-- ===== Banner ===== -->
+            <section aria-labelledby="banner-titulo" class="pt-6 sm:pt-8">
+                <h1 id="banner-titulo" class="sr-only">
+                    Rizo, tienda en línea
+                </h1>
+                <figure
+                    class="rounded-3xl bg-white p-2 ring-1 ring-zinc-200/80"
+                >
+                    <picture
+                        class="block aspect-4/3 overflow-hidden rounded-2xl lg:aspect-3/1"
+                    >
+                        <source
+                            media="(min-width: 64rem)"
+                            srcset="/banner-desktop.webp"
+                        />
+                        <img
+                            src="/banner-mobile.webp"
+                            alt="Nueva temporada: ropa que combina con todo. 30% de descuento en chaquetas. Despacho gratis, cambios sin costo y pago seguro."
+                            class="size-full object-cover"
+                            fetchpriority="high"
+                        />
+                    </picture>
+                </figure>
+            </section>
+
+            <!-- ===== Productos ===== -->
+            <section aria-labelledby="productos-titulo" class="mt-12 sm:mt-16">
+                <header class="mb-6 flex items-baseline justify-between gap-4">
+                    <h2
+                        id="productos-titulo"
+                        class="text-2xl font-semibold tracking-tight sm:text-3xl"
+                    >
+                        Productos
+                    </h2>
+                    <p class="text-sm text-zinc-500" id="productsQuantity"></p>
+                </header>
+
+                <div
+                    id="productsLoader"
+                    role="status"
+                    class="mx-auto flex max-w-xs flex-col items-center gap-3 py-20 text-center"
+                >
+                    <p class="text-sm font-medium text-zinc-600">
+                        Cargando productos...
+                    </p>
+                    <div
+                        class="h-1.5 w-full overflow-hidden rounded-full bg-zinc-200"
+                        aria-hidden="true"
+                    >
+                        <div
+                            class="h-full animate-progress rounded-full bg-zinc-900 motion-reduce:animate-none"
+                        ></div>
+                    </div>
+                </div>
+
+                <ul
+                    role="list"
+                    class="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] sm:gap-4 lg:gap-5"
+                    id="productList"
+                >
+                    <!-- Producto 1 -->
+                </ul>
+                <template id="productTemplate">
+                    <li class="flex">
+                        <article
+                            class="flex w-full flex-col rounded-2xl bg-white p-1.5 text-zinc-900 ring-1 ring-zinc-200/80 sm:rounded-3xl sm:p-2"
+                        >
+                            <figure
+                                class="aspect-4/3 overflow-hidden rounded-xl bg-zinc-100 sm:aspect-square sm:rounded-2xl"
+                            >
+                                <img
+                                    src="https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+                                    alt="Mochila urbana impermeable para portátil de 15 pulgadas"
+                                    class="size-full object-contain p-3 mix-blend-multiply sm:p-6"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
+                            <div
+                                class="flex flex-1 flex-col px-1.5 pt-2.5 pb-1.5 sm:px-2.5 sm:pt-3 sm:pb-2.5"
+                            >
+                                <header>
+                                    <p
+                                        class="inline-flex rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600 sm:px-2.5 sm:py-1 sm:text-xs"
+                                    >
+                                        Ropa de hombre
+                                    </p>
+                                    <h3
+                                        class="mt-2 line-clamp-2 text-sm leading-snug font-semibold tracking-tight text-pretty sm:mt-2.5 sm:text-base"
+                                    >
+                                        Mochila urbana impermeable para portátil
+                                        de 15 pulgadas
+                                    </h3>
+                                </header>
+                                <footer
+                                    class="mt-auto flex flex-col gap-2 pt-3 sm:flex-row sm:items-center sm:justify-between sm:pt-4"
+                                >
+                                    <data
+                                        value="109.95"
+                                        class="text-base font-bold tracking-tight tabular-nums sm:text-lg"
+                                        >$109.95</data
+                                    >
+                                    <button
+                                        type="button"
+                                        class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-zinc-900 px-3 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 active:bg-zinc-800"
+                                    >
+                                        <svg
+                                            class="size-4"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            aria-hidden="true"
+                                        >
+                                            <circle cx="9" cy="20" r="1.25" />
+                                            <circle cx="18" cy="20" r="1.25" />
+                                            <path
+                                                d="M2.5 3.5h2.6l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.1l1.7-7.3H6.1"
+                                            />
+                                        </svg>
+                                        Agregar<span class="sr-only">
+                                            al carrito</span
+                                        >
+                                    </button>
+                                </footer>
+                            </div>
+                        </article>
+                    </li>
+                </template>
+            </section>
+        </main>
+
+        <dialog
+            id="cart"
+            aria-labelledby="cartTitle"
+            class="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-none bg-white p-0 text-zinc-900 opacity-0 transition transition-discrete duration-200 ease-out backdrop:bg-zinc-900/0 backdrop:transition backdrop:transition-discrete backdrop:duration-200 open:opacity-100 open:duration-300 open:backdrop:bg-zinc-900/40 open:backdrop:duration-300 starting:open:translate-x-full starting:open:backdrop:bg-zinc-900/0 sm:max-w-md sm:rounded-l-3xl motion-reduce:transition-none motion-reduce:backdrop:transition-none"
+        >
+            <div class="flex h-full flex-col">
+                <header
+                    class="flex items-center justify-between border-b border-zinc-200 py-3 pr-3 pl-5"
+                >
+                    <h2
+                        id="cartTitle"
+                        class="text-lg font-semibold tracking-tight"
+                    >
+                        Tu carrito
+                    </h2>
+                    <button
+                        type="button"
+                        data-close-cart
+                        aria-label="Cerrar carrito"
+                        class="grid size-10 place-items-center rounded-full transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                    >
+                        <svg class="size-5" stroke-width="2" aria-hidden="true">
+                            <use href="/icons.svg#close-icon" />
+                        </svg>
+                    </button>
+                </header>
+
+                <ul
+                    role="list"
+                    class="flex-1 divide-y divide-zinc-200 overflow-y-auto overscroll-contain px-5"
+                    id="cartList"
+                ></ul>
+
+                <template id="cartTemplate">
+                    <li class="flex gap-4 py-4">
+                        <figure
+                            class="size-20 shrink-0 overflow-hidden rounded-xl bg-zinc-100"
+                        >
+                            <img
+                                src="https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+                                alt="Mochila urbana"
+                                class="size-full object-contain p-2 mix-blend-multiply"
+                            />
+                        </figure>
+                        <div class="flex min-w-0 flex-1 flex-col">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h3
+                                        class="line-clamp-2 text-sm leading-snug font-semibold"
+                                    >
+                                        Mochila urbana impermeable para portátil
+                                        de 15 pulgadas
+                                    </h3>
+                                    <p class="mt-0.5 text-xs text-zinc-500">
+                                        Ropa de hombre
+                                    </p>
+                                </div>
+                                <button
+                                    type="button"
+                                    aria-label="Eliminar Mochila urbana del carrito"
+                                    class="-mt-1.5 -mr-1.5 grid size-8 shrink-0 place-items-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-zinc-900"
+                                >
+                                    <svg
+                                        class="size-4"
+                                        stroke-width="1.75"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="/icons.svg#trash-icon" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div
+                                class="mt-auto flex items-center justify-between gap-3 pt-3"
+                            >
+                                <data
+                                    value="109.95"
+                                    class="text-sm font-bold tabular-nums"
+                                    >$109.95</data
+                                >
+                                <div
+                                    class="flex items-center rounded-full ring-1 ring-zinc-200"
+                                >
+                                    <button
+                                        type="button"
+                                        aria-label="Quitar una unidad"
+                                        class="grid size-8 place-items-center rounded-full transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-zinc-900"
+                                    >
+                                        <svg
+                                            class="size-4"
+                                            stroke-width="2"
+                                            aria-hidden="true"
+                                        >
+                                            <use href="/icons.svg#minus-icon" />
+                                        </svg>
+                                    </button>
+                                    <span
+                                        class="w-6 text-center text-sm font-semibold tabular-nums"
+                                        >1</span
+                                    >
+                                    <button
+                                        type="button"
+                                        aria-label="Agregar una unidad"
+                                        class="grid size-8 place-items-center rounded-full transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-zinc-900"
+                                    >
+                                        <svg
+                                            class="size-4"
+                                            stroke-width="2"
+                                            aria-hidden="true"
+                                        >
+                                            <use href="/icons.svg#plus-icon" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </template>
+
+                <footer class="border-t border-zinc-200 px-5 pt-4 pb-5">
+                    <div class="flex items-baseline justify-between">
+                        <p class="text-sm text-zinc-600">Subtotal</p>
+                        <data
+                            id="cartTotal"
+                            value="0"
+                            class="text-xl font-bold tracking-tight tabular-nums"
+                            >$0</data
+                        >
+                    </div>
+                    <button
+                        type="button"
+                        class="mt-4 w-full rounded-full bg-zinc-900 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 active:bg-zinc-800"
+                    >
+                        Ir a pagar
+                    </button>
+                    <button
+                        type="button"
+                        data-close-cart
+                        class="mt-2 w-full rounded-full py-3 text-sm font-semibold text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                    >
+                        Seguir comprando
+                    </button>
+                </footer>
+            </div>
+        </dialog>
+
+        <script type="module" src="/src/main.ts"></script>
+    </body>
+</html>
